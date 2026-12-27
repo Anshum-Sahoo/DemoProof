@@ -1,0 +1,5 @@
+ride_id,status,fare
+A101,Completed,200.00
+A102,Completed,300.00
+A103,Cancelled,300.00
+A104,Pending,150.00

@@ -1,0 +1,17 @@
+{
+  "name": "demoproof-local",
+  "metadata": {
+    "description": "Local verification workflows for coding projects and student demos."
+  },
+  "owner": {
+    "name": "DemoProof contributors"
+  },
+  "plugins": [
+    {
+      "name": "demoproof",
+      "source": "./plugins/demoproof",
+      "description": "Check source changes before finishing, spot placeholder UI, compare regressions and rehearse project demos.",
+      "version": "2.0.1"
+    }
+  ]
+}

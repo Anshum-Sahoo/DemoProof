@@ -1,0 +1,6 @@
+order,region,state,net
+0094,South,Paid,7.50
+0095,West,Paid,10
+0096,West,Reversed,25
+0097,West,Paid,25
+0098,West,Paid,-3.50

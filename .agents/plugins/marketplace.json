@@ -1,0 +1,20 @@
+{
+  "name": "demoproof-local",
+  "interface": {
+    "displayName": "DemoProof"
+  },
+  "plugins": [
+    {
+      "name": "demoproof",
+      "source": {
+        "source": "local",
+        "path": "./plugins/demoproof"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

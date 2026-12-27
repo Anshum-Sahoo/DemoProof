@@ -1,0 +1,4 @@
+interface:
+  display_name: "DemoProof"
+  short_description: "Verify app features and reconcile dashboard exports"
+  default_prompt: "Use $demo-proof to verify a project with reproducible evidence."

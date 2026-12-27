@@ -1,0 +1,16 @@
+{
+  "name": "demoproof",
+  "version": "2.0.1",
+  "description": "Check source changes before finishing, spot placeholder UI, compare regressions and rehearse project demos.",
+  "author": {
+    "name": "DemoProof contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "verification",
+    "developer-tools",
+    "testing",
+    "education",
+    "csv"
+  ]
+}

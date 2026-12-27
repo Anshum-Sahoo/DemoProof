@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ride ledger · DemoProof</title><style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 5%;max-width:900px;background:#f5f6ef;color:#133831;font:16px/1.55 system-ui,sans-serif}header,section,footer{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}small{font-weight:700;letter-spacing:.1em;text-transform:uppercase}h1{font:clamp(36px,6vw,62px)/1 Georgia;margin:30px 0 12px}article{border-radius:16px;background:#fff;padding:4%;box-shadow:0 6px 30px #10402a0b;margin:24px 0}button,select{padding:11px 13px;border-radius:8px;background:white;color:inherit;border:1px solid #b9cec8;font:inherit;max-width:100%}button{background:#075a49;color:white;cursor:pointer}table{width:100%;border-collapse:collapse;text-align:left;margin-top:14px}td,th{padding:14px 4px;border-bottom:1px solid #e1e6dd}td:last-child,th:last-child{text-align:right}strong{font-size:24px}label{display:grid;gap:6px}footer{color:#44635c;font-size:14px}#notice{min-height:25px}p{max-width:66ch}
+</style></head>
+<body><header><small>DemoProof / Sample app</small><span>Synthetic data · INR</span></header>
+<h1>Ride ledger</h1><p>Select Completed and export the CSV. Compare the downloaded ride IDs and fares against the source file. The first scenario preserves the total while substituting a different ride.</p>
+<article><section><label>Status<select id="status"><option>All</option><option>Completed</option><option>Pending</option><option>Cancelled</option></select></label><strong id="summary" aria-live="polite"></strong><button id="export">Export CSV</button></section>
+<table><thead><tr><th>Ride ID</th><th>Status</th><th>Fare</th></tr></thead><tbody></tbody></table><p id="notice" role="status"></p></article>
+<footer><label>Export behaviour<select id="scenario"><option value="swap">Wrong ride, same total</option><option value="all">Filter ignored</option><option value="first">First row only</option><option value="dup">Duplicate ride</option><option value="amount">Incorrect fare</option><option value="good">Correct, reordered</option></select></label><span>Faults apply to Completed rides only.</span></footer>
+<script>
+const all=[['A101','Completed',200],['A102','Completed',300],['A103','Cancelled',300],['A104','Pending',150]];
+const el=id=>document.getElementById(id);
+function selected(){return all.filter(r=>el('status').value==='All'||r[1]===el('status').value)}
+function render(){
+ const rows=selected(),body=document.querySelector('tbody');body.replaceChildren();
+ for(const row of rows){let tr=body.insertRow();for(const x of row) tr.insertCell().textContent=typeof x==='number'?'₹'+x:x}
+ el('summary').textContent=rows.length+' rides · ₹'+rows.reduce((sum,r)=>sum+r[2],0);
+ el('notice').textContent='';
+}
+function exportRows(){
+ const rows=selected();if(el('status').value!=='Completed')return rows;
+ const [a,b]=rows;
+ return {swap:[a,all[2]],all:all,first:[a],dup:[a,b,b],amount:[a,[b[0],b[1],310]],good:[b,a]}[el('scenario').value];
+}
+function makeCSV(){return 'ride_id,status,fare\r\n'+exportRows().map(row=>row.join(',')).join('\r\n')+'\r\n'}
+el('status').onchange=render;el('scenario').onchange=render;
+el('export').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([makeCSV()],{type:'text/csv'}));a.download='rides-export.csv';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);el('notice').textContent='Export requested. Check the downloaded rows.';
+};
+render();
+</script></body></html>

@@ -1,0 +1,38 @@
+{
+  "name": "demoproof",
+  "version": "2.0.1",
+  "description": "Check source changes before finishing, spot placeholder UI, compare regressions and rehearse project demos.",
+  "author": {
+    "name": "DemoProof contributors"
+  },
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "DemoProof",
+    "shortDescription": "Verify changes and CSVs",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Audit this project with DemoProof.",
+      "Run DemoProof on an exported dashboard CSV.",
+      "Start a project viva with DemoProof."
+    ],
+    "longDescription": "Review code changes, check CSV exports and prepare a project demo. In supported local clients, approved hooks prompt for missing evidence. Tests run only when requested. Source coverage is bounded and browser checks require Playwright.",
+    "developerName": "DemoProof contributors",
+    "capabilities": [
+      "Verify changes",
+      "Check CSV exports",
+      "Practise a project viva"
+    ],
+    "brandColor": "#0B3636",
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png"
+  },
+  "license": "MIT",
+  "keywords": [
+    "verification",
+    "developer-tools",
+    "testing",
+    "education",
+    "csv"
+  ]
+}
